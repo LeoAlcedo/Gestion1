@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuadro 1</title>
+
+<style>
+    body{
+        margin:0;
+        font-family: Arial, sans-serif;
+        background:#ffffff;
+        display:flex;
+        height:100vh;
+    }
+
+    header{
+        width:100%;
+        height:60px;
+        background:#0f1d3a;
+        display:flex;
+        align-items:center;
+        padding:0 20px;
+        box-sizing:border-box;
+        position:fixed;
+        top:0;
+        left:0;
+        z-index:10;
+        color:white;
+    }
+
+    .sidebar{
+        width:220px;
+        background:#f3f5f9;
+        padding:20px 10px;
+        border-right:1px solid #dcdcdc;
+        overflow-y:auto;
+        margin-top:60px;
+    }
+
+    .sidebar h3{
+        font-size:14px;
+        margin:25px 0 10px;
+    }
+
+    .box{
+        width:100%;
+        height:120px;
+        border:1px solid #c9c9c9;
+        margin-bottom:25px;
+        border-radius:4px;
+        background:white;
+        padding:10px;
+        box-sizing:border-box;
+        resize:none;
+    }
+
+    /* 🔹 MODIFICACIÓN: botón oculto inicialmente */
+    .btn-agregar{
+        width: 100%;
+        background:#e74a1a;
+        color:white;
+        padding:12px 0;
+        border:none;
+        border-radius:20px;
+        font-size:16px;
+        cursor:pointer;
+        margin-top:10px;
+        display:none; /* <-- OCULTO AL INICIO */
+    }
+
+    .btn-agregar:hover{
+        background:#cf4218;
+    }
+
+    .main{
+        flex:1;
+        padding:20px;
+        overflow:auto;
+        margin-top:60px;
+    }
+
+    .contenedor-tabla{
+        width:100%;
+        background:white;
+        padding:20px;
+        border-radius:8px;
+        box-shadow:0px 2px 8px rgba(0,0,0,0.15);
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        font-size:15px;
+    }
+
+    thead{
+        background:#012a63;
+        color:white;
+    }
+
+    thead th{
+        padding:12px;
+        border:1px solid #dddddd;
+        text-align:left;
+    }
+
+    tbody td{
+        padding:12px;
+        border:1px solid #c9c9c9;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div style="font-size:22px; font-weight:bold;">Cuadro<span style='color:#ff5c32;'>1</span></div>
+</header>
+
+<div class="sidebar" id="menu">
+
+    <h3>Código</h3>
+    <textarea id="codigo" class="box"></textarea>
+
+    <h3>Usuario</h3>
+    <textarea id="usuario" class="box"></textarea>
+
+    <h3>Área</h3>
+    <textarea id="area" class="box"></textarea>
+
+    <h3>Fecha y hora de incidencia</h3>
+    <textarea id="fecha" class="box"></textarea>
+
+    <h3>Síntomas</h3>
+    <textarea id="sintomas" class="box"></textarea>
+
+    <!-- 🔹 Botón aparece dentro del menú -->
+    <button class="btn-agregar" id="btnAgregar">Agregar</button>
+
+</div>
+
+<div class="main">
+
+    <div class="contenedor-tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Usuario</th>
+                    <th>Área</th>
+                    <th>Fecha y hora de Incidencia</th>
+                    <th>Síntomas</th>
+                </tr>
+            </thead>
+            <tbody id="tablaDatos">
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="scripts.js"></script>
+
+<!-- 🔹 MODIFICACIÓN: mostrar botón al hacer clic -->
+<script>
+document.getElementById("menu").addEventListener("click", function() {
+    document.getElementById("btnAgregar").style.display = "block";
+});
+</script>
+
+</body>
+</html>
